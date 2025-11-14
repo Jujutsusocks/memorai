@@ -1,0 +1,102 @@
+{
+  "set": {
+    "id": "set_1700000000000_abc123def",
+    "title": "JavaScript Fundamentals",
+    "createdAt": 1700000000000,
+    "updatedAt": 1700000000000,
+    "cardIds": [
+      "card_1700000000001_abc123def",
+      "card_1700000000002_abc123def",
+      "card_1700000000003_abc123def",
+      "card_1700000000004_abc123def",
+      "card_1700000000005_abc123def",
+      "card_1700000000006_abc123def",
+      "card_1700000000007_abc123def",
+      "card_1700000000008_abc123def",
+      "card_1700000000009_abc123def",
+      "card_1700000000010_abc123def"
+    ]
+  },
+  "cards": [
+    {
+      "id": "card_1700000000001_abc123def",
+      "setId": "set_1700000000000_abc123def",
+      "front": "What is a closure in JavaScript?",
+      "back": "A closure is a function that has access to variables in its outer (enclosing) lexical scope, even after the outer function has returned.",
+      "tags": ["closures", "functions", "scope"],
+      "createdAt": 1700000000001
+    },
+    {
+      "id": "card_1700000000002_abc123def",
+      "setId": "set_1700000000000_abc123def",
+      "front": "What is the difference between let, const, and var?",
+      "back": "var is function-scoped and can be redeclared. let is block-scoped and can be reassigned but not redeclared. const is block-scoped and cannot be reassigned or redeclared.",
+      "tags": ["variables", "scope"],
+      "createdAt": 1700000000002
+    },
+    {
+      "id": "card_1700000000003_abc123def",
+      "setId": "set_1700000000000_abc123def",
+      "front": "What is the event loop?",
+      "back": "The event loop is a mechanism that handles asynchronous operations in JavaScript by continuously checking the call stack and task queues, executing callbacks when the stack is empty.",
+      "tags": ["async", "event-loop"],
+      "createdAt": 1700000000003
+    },
+    {
+      "id": "card_1700000000004_abc123def",
+      "setId": "set_1700000000000_abc123def",
+      "front": "What is prototypal inheritance?",
+      "back": "Prototypal inheritance is a feature in JavaScript where objects can inherit properties and methods from other objects through the prototype chain.",
+      "tags": ["inheritance", "prototypes", "objects"],
+      "createdAt": 1700000000004
+    },
+    {
+      "id": "card_1700000000005_abc123def",
+      "setId": "set_1700000000000_abc123def",
+      "front": "What is the difference between == and ===?",
+      "back": "== performs type coercion before comparison (loose equality), while === compares both value and type without coercion (strict equality).",
+      "tags": ["operators", "comparison"],
+      "createdAt": 1700000000005
+    },
+    {
+      "id": "card_1700000000006_abc123def",
+      "setId": "set_1700000000000_abc123def",
+      "front": "What is a Promise?",
+      "back": "A Promise is an object representing the eventual completion or failure of an asynchronous operation. It has three states: pending, fulfilled, or rejected.",
+      "tags": ["promises", "async"],
+      "createdAt": 1700000000006
+    },
+    {
+      "id": "card_1700000000007_abc123def",
+      "setId": "set_1700000000000_abc123def",
+      "front": "What is the purpose of async/await?",
+      "back": "async/await provides a cleaner syntax for working with Promises, making asynchronous code look and behave more like synchronous code.",
+      "tags": ["async", "promises"],
+      "createdAt": 1700000000007
+    },
+    {
+      "id": "card_1700000000008_abc123def",
+      "setId": "set_1700000000000_abc123def",
+      "front": "What is destructuring?",
+      "back": "Destructuring is a syntax that allows you to unpack values from arrays or properties from objects into distinct variables.",
+      "tags": ["syntax", "es6"],
+      "createdAt": 1700000000008
+    },
+    {
+      "id": "card_1700000000009_abc123def",
+      "setId": "set_1700000000000_abc123def",
+      "front": "What is the spread operator?",
+      "back": "The spread operator (...) expands an iterable (like an array or object) into individual elements. It's useful for copying, merging, and passing arguments.",
+      "tags": ["operators", "es6"],
+      "createdAt": 1700000000009
+    },
+    {
+      "id": "card_1700000000010_abc123def",
+      "setId": "set_1700000000000_abc123def",
+      "front": "What is hoisting?",
+      "back": "Hoisting is JavaScript's behavior of moving variable and function declarations to the top of their scope before code execution. var declarations are hoisted and initialized with undefined, while let and const are hoisted but not initialized.",
+      "tags": ["hoisting", "scope", "variables"],
+      "createdAt": 1700000000010
+    }
+  ]
+}
