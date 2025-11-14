@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { SetCard } from '@/components/SetCard';
 import { ToolsPanel } from '@/components/ToolsPanel';
 import { getAllSets, createSet } from '@/lib/storage';
+import { Button } from '@/components/ui/Button';
+import { BookOpen, Plus } from 'lucide-react';
 import type { Set } from '@/lib/types';
 
 export function Home() {
@@ -35,6 +38,30 @@ export function Home() {
   return (
     <main className="flex-1 overflow-auto">
       <div className="max-w-7xl mx-auto px-6 py-8">
+        {/* Hero Section */}
+        <div className="text-center mb-12">
+          <h1 className="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4">
+            Welcome to Memora
+          </h1>
+          <p className="text-xl text-gray-600 dark:text-gray-400 mb-8">
+            Master any subject with intelligent flashcards and spaced repetition
+          </p>
+          <div className="flex justify-center gap-4">
+            <Link to="/sets">
+              <Button size="lg">
+                <BookOpen className="w-5 h-5 mr-2" />
+                Manage Study Sets
+              </Button>
+            </Link>
+            <Link to="/sets">
+              <Button variant="outline" size="lg">
+                <Plus className="w-5 h-5 mr-2" />
+                Create New Set
+              </Button>
+            </Link>
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <section className="lg:col-span-2" aria-labelledby="your-sets-heading">
             <div className="flex items-center justify-between mb-6">
@@ -45,73 +72,47 @@ export function Home() {
                 Your Sets
               </h2>
               
-              <button
-                onClick={() => setIsCreating(true)}
-                className="px-4 py-2 bg-light-accent dark:bg-dark-accent text-white rounded-lg hover:bg-light-accent-hover dark:hover:bg-dark-accent-hover transition-colors focus:outline-none focus:ring-2 focus:ring-light-accent dark:focus:ring-dark-accent focus:ring-offset-2 dark:focus:ring-offset-dark-bg"
-                aria-label="Create new set"
-              >
-                + New Set
-              </button>
+              <Link to="/sets">
+                <Button>
+                  <Plus className="w-4 h-4 mr-2" />
+                  View All Sets
+                </Button>
+              </Link>
             </div>
 
-            {isCreating && (
-              <form
-                onSubmit={handleCreateSet}
-                className="mb-6 p-6 rounded-xl bg-white dark:bg-dark-bg-secondary border border-light-border dark:border-dark-border"
-              >
-                <label htmlFor="set-title" className="sr-only">
-                  Set title
-                </label>
-                <input
-                  id="set-title"
-                  type="text"
-                  value={newSetTitle}
-                  onChange={e => setNewSetTitle(e.target.value)}
-                  placeholder="Enter set title..."
-                  autoFocus
-                  className="w-full px-4 py-2 bg-light-bg-secondary dark:bg-dark-bg-tertiary text-light-text dark:text-dark-text rounded-lg border border-light-border dark:border-dark-border focus:outline-none focus:ring-2 focus:ring-light-accent dark:focus:ring-dark-accent"
-                />
-                <div className="flex space-x-3 mt-4">
-                  <button
-                    type="submit"
-                    className="px-4 py-2 bg-light-accent dark:bg-dark-accent text-white rounded-lg hover:bg-light-accent-hover dark:hover:bg-dark-accent-hover transition-colors focus:outline-none focus:ring-2 focus:ring-light-accent dark:focus:ring-dark-accent"
-                  >
-                    Create
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsCreating(false);
-                      setNewSetTitle('');
-                    }}
-                    className="px-4 py-2 bg-light-bg-tertiary dark:bg-dark-bg-tertiary text-light-text dark:text-dark-text rounded-lg hover:bg-light-border dark:hover:bg-dark-border transition-colors focus:outline-none focus:ring-2 focus:ring-light-accent dark:focus:ring-dark-accent"
-                  >
-                    Cancel
-                  </button>
-                </div>
-              </form>
-            )}
-
-            {sets.length === 0 && !isCreating ? (
+            {sets.length === 0 ? (
               <div className="text-center py-16 px-6 rounded-xl bg-light-bg-secondary dark:bg-dark-bg-secondary border border-dashed border-light-border dark:border-dark-border">
-                <p className="text-light-text-secondary dark:text-dark-text-secondary text-lg mb-4">
-                  No sets yet. Create your first study set to get started!
+                <BookOpen className="w-16 h-16 mx-auto mb-4 text-gray-400" />
+                <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">
+                  No sets yet
+                </h3>
+                <p className="text-light-text-secondary dark:text-dark-text-secondary text-lg mb-6">
+                  Create your first study set to get started with flashcards
                 </p>
-                <button
-                  onClick={() => setIsCreating(true)}
-                  className="px-6 py-3 bg-light-accent dark:bg-dark-accent text-white rounded-lg hover:bg-light-accent-hover dark:hover:bg-dark-accent-hover transition-colors focus:outline-none focus:ring-2 focus:ring-light-accent dark:focus:ring-dark-accent focus:ring-offset-2 dark:focus:ring-offset-dark-bg"
-                >
-                  Create Your First Set
-                </button>
+                <Link to="/sets">
+                  <Button size="lg">
+                    <Plus className="w-5 h-5 mr-2" />
+                    Create Your First Set
+                  </Button>
+                </Link>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {sets.map(set => (
-                  <SetCard
-                    key={set.id}
-                    set={set}
-                    onClick={() => console.log('Navigate to set:', set.id)}
-                  />
+                {sets.slice(0, 6).map(set => (
+                  <div key={set.id} className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-4 hover:shadow-md transition-shadow">
+                    <h3 className="font-semibold text-gray-900 dark:text-gray-100 mb-2">
+                      {set.title}
+                    </h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                      {set.cardIds.length} cards • Updated {new Date(set.updatedAt).toLocaleDateString()}
+                    </p>
+                    <Link 
+                      to={`/sets`}
+                      className="text-blue-600 hover:text-blue-800 text-sm font-medium"
+                    >
+                      View Details →
+                    </Link>
+                  </div>
                 ))}
               </div>
             )}

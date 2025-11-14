@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { TopNav } from '@/components/TopNav';
 import { Home } from '@/routes/Home';
+import { SetManager } from '@/features/editor/SetManager';
 import { initializeStorage } from '@/lib/storage';
 
 function App() {
@@ -15,6 +16,7 @@ function App() {
         <TopNav />
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/sets" element={<SetManager onBack={() => window.history.back()} />} />
         </Routes>
       </div>
     </BrowserRouter>
