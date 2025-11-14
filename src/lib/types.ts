@@ -1,3 +1,5 @@
+import type { SRSData } from './srs';
+
 export interface Delta {
   ops: Array<{
     insert?: string | { image?: string };
@@ -28,6 +30,7 @@ export interface Card {
   tags?: string[];
   createdAt: number;
   due?: number;
+  srsData?: SRSData;
 }
 
 export interface Quiz {
